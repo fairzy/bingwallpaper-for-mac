@@ -56,9 +56,15 @@ final class AppModel {
     func start() {
         guard loopTask == nil else { return }
 
-        if !prefs.didFirstLaunchSetup {
-            prefs.didFirstLaunchSetup = true
-            if LaunchAtLogin.isAvailable { setLaunchAtLogin(true) }
+        // 登录项只由设置里的开关写入。Mac App Store 2.4.5(iii) 不允许未经同意就注册。
+        // 1.0 (1) 会在首次启动时自己注册。用户没选过时，把那次注册清掉。
+        if !prefs.launchAtLoginChosen, LaunchAtLogin.isEnabled {
+            do {
+                try LaunchAtLogin.setEnabled(false)
+            } catch {
+                log.error("Could not remove unconsented login item: \(error.localizedDescription, privacy: .public)")
+            }
+            launchAtLogin = LaunchAtLogin.isEnabled
         }
 
         Task { await loadCachedCatalog() }
@@ -227,6 +233,7 @@ final class AppModel {
     func setLaunchAtLogin(_ enabled: Bool) {
         do {
             try LaunchAtLogin.setEnabled(enabled)
+            prefs.launchAtLoginChosen = true
         } catch {
             log.error("Launch at login failed: \(error.localizedDescription, privacy: .public)")
             status = .failed(String(format: String(localized: "登录启动设置失败：%@"), error.localizedDescription))

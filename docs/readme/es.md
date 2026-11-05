@@ -58,7 +58,7 @@ Sources/BingWallpaper/       app SwiftUI en la barra de menús
 | Saltar si la pasada anterior sigue en curso; esperar si el catálogo llega vacío | `isCycleRunning`; `RefreshPolicy.retryDelay` |
 | `RotateThemeImageDailyMessage` | los temas que no son Bing cambian una imagen al día |
 | `ImageCleanup`, enlaces duros por tema | una carpeta `images/` compartida, limpia según `index.json` |
-| Tarea de arranque `BingWallpaperStartupTask` | `SMAppService.mainApp`, activada en el primer lanzamiento |
+| Tarea de arranque `BingWallpaperStartupTask` | `SMAppService.mainApp`, se activa a mano en ajustes, desactivada por defecto |
 | Tarea programada, dos arranques al día | no hace falta: se actualiza al despertar, y `Task.sleep` usa un reloj continuo |
 | LiteDB `images.db` | `~/Library/Application Support/BingWallpaper/index.json` |
 

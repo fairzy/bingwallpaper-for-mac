@@ -58,7 +58,7 @@ Sources/BingWallpaper/       SwiftUI-App in der Menüleiste
 | Überspringen, solange der letzte Lauf läuft; Backoff bei leerem Katalog | `isCycleRunning`; `RefreshPolicy.retryDelay` |
 | `RotateThemeImageDailyMessage` | Themen außer Bing wechseln ein Bild pro Tag |
 | `ImageCleanup`, Hardlinks je Thema | Ein gemeinsamer Ordner `images/`, aufgeräumt nach `index.json` |
-| Startaufgabe `BingWallpaperStartupTask` | `SMAppService.mainApp`, beim ersten Start an |
+| Startaufgabe `BingWallpaperStartupTask` | `SMAppService.mainApp`, in den Einstellungen manuell, standardmäßig aus |
 | Geplante Aufgabe startet den Prozess zweimal am Tag | Nicht nötig: Refresh beim Aufwachen, `Task.sleep` nutzt eine fortlaufende Uhr |
 | LiteDB `images.db` | `~/Library/Application Support/BingWallpaper/index.json` |
 

@@ -58,7 +58,7 @@ Sources/BingWallpaper/       SwiftUI 菜单栏应用
 | 上一轮未完成则跳过；空目录后退避 | `isCycleRunning`；`RefreshPolicy.retryDelay` |
 | `RotateThemeImageDailyMessage` | 非 Bing 主题每天轮换一张 |
 | `ImageCleanup`、按主题硬链接 | 所有主题共用 `images/`，按 `index.json` 清理 |
-| 登录启动任务 `BingWallpaperStartupTask` | `SMAppService.mainApp`，首次启动自动开启 |
+| 登录启动任务 `BingWallpaperStartupTask` | `SMAppService.mainApp`，设置里手动打开，默认关闭 |
 | 计划任务一天拉起两次 | 不需要：系统唤醒后立即刷新，`Task.sleep` 用连续时钟 |
 | LiteDB `images.db` | `~/Library/Application Support/BingWallpaper/index.json` |
 

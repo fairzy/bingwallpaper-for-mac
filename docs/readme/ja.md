@@ -58,7 +58,7 @@ Sources/BingWallpaper/       SwiftUI のメニューバーアプリ
 | 前回が終わっていなければ飛ばす。空の一覧では待機を延ばす | `isCycleRunning`、`RefreshPolicy.retryDelay` |
 | `RotateThemeImageDailyMessage` | Bing 以外のテーマは 1 日 1 枚 |
 | `ImageCleanup`、テーマごとのハードリンク | `images/` を共有し、`index.json` を見て削除 |
-| スタートアップタスク `BingWallpaperStartupTask` | `SMAppService.mainApp`。初回起動でオン |
+| スタートアップタスク `BingWallpaperStartupTask` | `SMAppService.mainApp`。設定で手動オン、初期値はオフ |
 | スケジュールで 1 日 2 回起動 | 不要。スリープ解除ですぐ更新し、`Task.sleep` は連続時計 |
 | LiteDB `images.db` | `~/Library/Application Support/BingWallpaper/index.json` |
 

@@ -16,7 +16,8 @@ final class Preferences {
         static let currentImageID = "CurrentImageID"
         static let lastAutoAppliedImageID = "LastAutoAppliedImageID"
         static let lastRotationDay = "LastRotationDay"
-        static let didFirstLaunchSetup = "DidFirstLaunchSetup"
+        /// 用户在设置里开关过「登录时启动」。用来清掉 1.0 (1) 未经同意写入的登录项。
+        static let launchAtLoginChosen = "LaunchAtLoginChosen"
     }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -29,7 +30,7 @@ final class Preferences {
     var currentImageID: String? { didSet { defaults.set(currentImageID, forKey: Key.currentImageID) } }
     var lastAutoAppliedImageID: String? { didSet { defaults.set(lastAutoAppliedImageID, forKey: Key.lastAutoAppliedImageID) } }
     var lastRotationDay: String? { didSet { defaults.set(lastRotationDay, forKey: Key.lastRotationDay) } }
-    var didFirstLaunchSetup: Bool { didSet { defaults.set(didFirstLaunchSetup, forKey: Key.didFirstLaunchSetup) } }
+    var launchAtLoginChosen: Bool { didSet { defaults.set(launchAtLoginChosen, forKey: Key.launchAtLoginChosen) } }
 
     /// 隐藏开关：`defaults write <bundle-id> FastRefreshEnabled -bool YES`。
     var fastRefreshEnabled: Bool { defaults.bool(forKey: Key.fastRefreshEnabled) }
@@ -48,7 +49,7 @@ final class Preferences {
         currentImageID = defaults.string(forKey: Key.currentImageID)
         lastAutoAppliedImageID = defaults.string(forKey: Key.lastAutoAppliedImageID)
         lastRotationDay = defaults.string(forKey: Key.lastRotationDay)
-        didFirstLaunchSetup = defaults.bool(forKey: Key.didFirstLaunchSetup)
+        launchAtLoginChosen = defaults.bool(forKey: Key.launchAtLoginChosen)
     }
 
     var catalogKey: String { ImageStore.catalogKey(market: market, theme: theme) }
