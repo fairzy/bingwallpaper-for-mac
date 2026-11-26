@@ -65,6 +65,32 @@ private func fixture(_ name: String) throws -> Data {
         #expect(BingAPIClient.resolvedBaseURL("https://example.test/v2").absoluteString == "https://example.test/v2/")
         #expect(BingAPIClient.resolvedBaseURL("https://example.test/v2/").absoluteString == "https://example.test/v2/")
     }
+
+    @Test func storeEndpointsFollowRegionAndFallBack() {
+        let china = BingAPIClient.endpointOrder(
+            domestic: "https://cn.example/v2",
+            overseas: "https://edge.example/v2/",
+            regionIsChina: true
+        )
+        #expect(china.map(\.absoluteString) == ["https://cn.example/v2/", "https://edge.example/v2/"])
+
+        let abroad = BingAPIClient.endpointOrder(
+            domestic: "https://cn.example/v2",
+            overseas: "https://edge.example/v2/",
+            regionIsChina: false
+        )
+        #expect(abroad.map(\.absoluteString) == ["https://edge.example/v2/", "https://cn.example/v2/"])
+
+        let onlyHome = BingAPIClient.endpointOrder(
+            domestic: "https://cn.example/v2",
+            overseas: nil,
+            regionIsChina: false
+        )
+        #expect(onlyHome.map(\.absoluteString) == ["https://cn.example/v2/"])
+        #expect(BingAPIClient.endpointOrder(domestic: nil, overseas: " ", regionIsChina: false) == [BingAPIClient.officialBaseURL])
+        #expect(BingAPIClient.regionIsChina(Locale.Region("cn")))
+        #expect(!BingAPIClient.regionIsChina(Locale.Region("US")))
+    }
 }
 
 @Suite struct ThemeCategoryTests {

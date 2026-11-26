@@ -4,6 +4,7 @@
 # 用法：scripts/build-app.sh            输出 build/BingWallpaper.app
 #      BUNDLE_ID=com.foo.bar VERSION=1.2.0 SIGN_IDENTITY="Developer ID Application: ..." scripts/build-app.sh
 # 不设置 WALLPAPER_API_BASE 时，应用连必应官方接口。设置了才会写入 Info.plist。
+# WALLPAPER_API_OVERSEAS_BASE 是商店包的海外节点。两个都写上时，客户端按系统地区选择。
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -59,6 +60,9 @@ PLIST
 
 if [ -n "${WALLPAPER_API_BASE:-}" ]; then
   /usr/libexec/PlistBuddy -c "Add :WallpaperAPIBaseURL string ${WALLPAPER_API_BASE}" "$APP/Contents/Info.plist"
+fi
+if [ -n "${WALLPAPER_API_OVERSEAS_BASE:-}" ]; then
+  /usr/libexec/PlistBuddy -c "Add :WallpaperAPIOverseasBaseURL string ${WALLPAPER_API_OVERSEAS_BASE}" "$APP/Contents/Info.plist"
 fi
 
 for lproj in Sources/BingWallpaper/Resources/*.lproj; do
